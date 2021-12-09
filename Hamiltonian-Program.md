@@ -1,4 +1,4 @@
-# Hamiltonian Programs
+# Formalizing Hamiltonian Programs
 
 TODO
 
@@ -55,3 +55,8 @@ In particular, if `H_1` and `H_2` commute, then `(H_1: t_1) (H_2: t_2)` and `(H_
 
 One challenge will be representing matrix exponentials. We plan to define this symbolically (since the formal definition requires an infinite sum) and state valid rewrite rules that respect Schrödinger's equation.
 
+## Methodology
+
+Recursive descend parser
+
+Took approach of ImpParser (TODO link)

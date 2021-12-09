@@ -2,13 +2,13 @@
 
 [Introduction](Home)
 
-[Installing](Running)
+[Installing and Running](Installing-and-Running)
 
-[Formalizing Hamiltonian Programs](Hamiltonian-Program)
+[Formalizing Hamiltonian Programs](Formalizing-Hamiltonian-Programs)
 
-[Properties of Hamiltonian Programs](Semantics)
+[Properties of Hamiltonian Programs](Properties-of-Hamiltonian-Programs)
 
-[Formaling OpenQasm](Qasm)
+[Formaling OpenQasm](Formalizing-OpenQasm)
 
-[Verified Compilation](Compilation)
+[Verified Compilation](Verified-Compilation)
 

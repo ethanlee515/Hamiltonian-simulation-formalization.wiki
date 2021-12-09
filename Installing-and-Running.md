@@ -1,5 +1,3 @@
-# Running and Demo Instructions
-
 TODO describe what is this demo
 
 ## Dependencies

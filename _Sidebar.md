@@ -2,6 +2,8 @@
 
 [Introduction](Home)
 
+[Preliminaries](Preliminaries)
+
 [Installing and Running](Installing-and-Running)
 
 [Formalizing Hamiltonian Programs](Formalizing-Hamiltonian-Programs)

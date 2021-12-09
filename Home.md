@@ -43,82 +43,27 @@ Notable work on formally verified quantum computing using Coq has been done befo
 
 To the best of our knowledge, formal verification of Hamiltonian simulation semantics is new. Our main contribution will be to prove theorems on the semantics of both commuting and non-commuting Hamiltonians, which will involve formulating a Coq representaion of the exponentiation of a matrix.
 
-## Syntax
+## Contributions
 
-Hamiltonian evolutions can be specified using a simple domain-specific language.
-We first describe its syntax through an example, then we present its formal grammar.
+End-to-end verified compiler from Hamiltonian programs to OpenQASM.
 
-### Example
+## Challenges
 
-The following is a valid Hamiltonian simulation program:
-
-```
-Site
-    fock "F1"
-    qubit "Q1"
-    qubit "Q2"
-    qubit "Q3" ;
-Hamiltonian
-    ( "H1" : R1 , "Q1" > X * "Q2" > Z + "Q3" > Y )
-    ( "H2" : R1 , "Q2" > Y )
-    ( "H3" : R1 , "F1" > c )
-```
-
-A program contains two sections: *Site* and *Hamiltonian*.
-In our *Site* section, variables are declared. In this example, we have `F1` of type fock, as well as `Q1`, `Q2`, and `Q3` of type qubit.
-In the *Hamiltonian* section, the desired physical evolution is specified.
-In our example, we have three Hamiltonians, <!-- google charts LaTeX workaround; you hate to see it -->
-* ![H1](http://chart.apis.google.com/chart?cht=tx&chl={\quad}H_1=\mathsf{I}{\otimes}\mathsf{X}{\otimes}\mathsf{Z}{\otimes}\mathsf{I}%2B\mathsf{I}{\otimes}\mathsf{I}{\otimes}\mathsf{I}{\otimes}\mathsf{Y}{\quad})
-* ![H2](http://chart.apis.google.com/chart?cht=tx&chl={\quad}H_2=\mathsf{I}{\otimes}\mathsf{I}{\otimes}\mathsf{Y}{\otimes}\mathsf{I}{\quad})
-* ![H3](http://chart.apis.google.com/chart?cht=tx&chl={\quad}H_3=c{\otimes}\mathsf{I}{\otimes}\mathsf{I}{\otimes}\mathsf{I}{\quad})
-
-which are applied for one unit of time each.
-
-### Formal grammar
-
-* `A`: identifier
-* `z`: complex number
-* `r`: real number
-* `t`: positive real number.
-
-```
-Type := "qubit" | "fock"
-Operator := Id | X | Y | Z | a | c
-Declaration := (T A)*
-Scalar := S_1 + S_2 | S_1 * S_2 | S_1 - S_2 | S_1 / S_2 | exp(S) | cos(S) | sin(S) | z | r
-TIH := M_1 + M_2 | M_1 * M_2 | S * M | A.O
-TIH_Sequence := (A : t, M)*
-Program := "Site" Declaration; "Hamiltonian" TIH_Sequence
-```
-
-TIH stands for time-independent Hamiltonian.
+Compilation is done with Trotterizations and isn't exact
 
 ## Project Goals
 
 First, we will implement the formal syntax, following how `Imp` is parsed in the [Software Foundations textbook](https://softwarefoundations.cis.upenn.edu/plf-current/index.html).
 We then either prove some facts on Hamiltonian evolution semantics, or implement compilation to quantum circuits. Both if time permits.
 
-### Semantics
+## Future works
 
-We aim to prove when different Hamiltonians have the same semantics, that is, when they have the same effect on any given state.
-In particular, if `H_1` and `H_2` commute, then `(H_1: t_1) (H_2: t_2)` and `(H_2: t_2) (H_1: t_1)` have the same semantics. 
-
-One challenge will be representing matrix exponentials. We plan to define this symbolically (since the formal definition requires an infinite sum) and state valid rewrite rules that respect Schrödinger's equation.
-
-### Compilation
-
-Another goal of this project is to implement and prove facts about Hamiltonian compilation. Given some universal gate set `G` and a Hamiltonian `H`, this involves constructing a program `P : list G` such that `P` and `H` have the same effect on a quantum state.
-If time permits, we may attempt to compile the Hamiltonian into a popular quantum programming language such as [OpenQASM](https://github.com/Qiskit/openqasm),
-so that it can be run on a simulator or a real quantum computer.
-This involves printing out the list of gates in the right syntax and [has been done](https://github.com/inQWIRE/SQIR/tree/main/examples/shor) for Shor's algorithm for integer factorization.
-<!-- Ethan: How about the correctness of compilation? Has the formal semantics of qasm been defined anywhere? -->
-
-The method of compilation will be via *trotterization*. Trotterization decomposes the unitary induced by a Hamiltonian into a product of local terms. 
-We can then analyze its properties by, for example, proving the error bound on trotterization for non-commuting Hamiltonians.
+### Just finish the darn project...
 
 ### Evolution of Subsytems 
 
 Another goal of this project to prove that evolution of subsystems of a global state will still result in a valid program. This can be modeled through calling a program P_1 within another program, P_2. However, a crucial aspect of proving this will be to account for the difference in dimensionalities. For instance, consider a program P_2 that acts on 5 qubits. Consider a program P_1 that acts on less than 5 qubits. Calling P_1 within P_2 would mean that we want to evaluate P_1 on a subset of the qubits of P_2. However, there are clear dimensionality issues here: the matrix generated by P_1 is of smaller size than the Hamiltonian matrix generated by P_2. Moreover, we also need to show that any permuation of the inputs to P_1 will result in the correct evaluation of P_2.This can be done by  proving the semantics of program P_1 on inputs x and y is equivalent to some permutation P_1 on inputs x and y.
+
 ## Project Timeline
 
 ### Week 1

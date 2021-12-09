@@ -4,6 +4,11 @@ Semantics stuff...
 
 Commuting stuff...?
 
+We aim to prove when different Hamiltonians have the same semantics, that is, when they have the same effect on any given state.
+In particular, if `H_1` and `H_2` commute, then `(H_1: t_1) (H_2: t_2)` and `(H_2: t_2) (H_1: t_1)` have the same semantics. 
+
+One challenge will be representing matrix exponentials. We plan to define this symbolically (since the formal definition requires an infinite sum) and state valid rewrite rules that respect Schrödinger's equation.
+
 ## Methodology
 
 * Define Hermitian property of a matrix (i.e. matrix is self-adjoint)
@@ -17,3 +22,4 @@ Commuting stuff...?
 * Define when two Hamiltonians have the same semantics
 * Prove Hamiltonian associativity
 * Prove that if Hamiltonians commute, swapping their order results in the same program
+

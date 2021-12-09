@@ -4,8 +4,11 @@
 
 [Running Instructions](Running)
 
-[Compilation](Compilation)
-
 [Hamiltonian Programs](Hamiltonian-Program)
 
+[Properties of Semantics](Semantics)
+
 [OpenQasm](Qasm)
+
+[Compilation](Compilation)
+
